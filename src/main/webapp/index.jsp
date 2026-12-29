@@ -59,6 +59,23 @@
             font-style: normal;
         }
 
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--flame-orange);
+        }
+
         .cart-btn {
             background-color: var(--flame-orange);
             color: white;
@@ -155,7 +172,6 @@
             box-shadow: 0 10px 25px rgba(255, 106, 0, 0.25);
         }
 
-        /* Custom VAMSI Car Showcase Box */
         .car-visual {
             height: 190px;
             position: relative;
@@ -167,7 +183,6 @@
             overflow: hidden;
         }
 
-        /* Blister Pack Style VAMSI Stamp on Every Car */
         .vamsi-car-stamp {
             position: absolute;
             top: 12px;
@@ -196,7 +211,6 @@
             font-weight: bold;
         }
 
-        /* Custom SVG Die-Cast Car with VAMSI Decal on Side Door */
         .diecast-svg {
             width: 220px;
             height: auto;
@@ -266,6 +280,83 @@
             opacity: 0.9;
         }
 
+        /* Contact Section */
+        .contact-section {
+            background: #16191f;
+            border-top: 3px solid #2a3038;
+            padding: 4rem 5%;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #2e343d;
+        }
+
+        .contact-container h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #ffcc00;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .contact-container p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #38404c;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--flame-orange);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary-red), var(--flame-orange));
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
         /* Cart Modal */
         .modal {
             display: none;
@@ -284,83 +375,3 @@
             max-width: 450px;
             border-radius: 15px;
             padding: 1.5rem;
-            border: 2px solid var(--flame-orange);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #333;
-            padding-bottom: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .cart-items {
-            max-height: 250px;
-            overflow-y: auto;
-            margin-bottom: 1rem;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.6rem 0;
-            border-bottom: 1px solid #2a3038;
-        }
-
-        .cart-total {
-            font-size: 1.2rem;
-            font-weight: bold;
-            text-align: right;
-            margin-bottom: 1rem;
-            color: #ffcc00;
-        }
-
-        .checkout-btn {
-            width: 100%;
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 0.8rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background: #0a0b0d;
-            color: var(--text-muted);
-            border-top: 2px solid #222;
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="brand-logo">
-            VAMSI
-            <span>DIE-CAST RACING</span>
-        </div>
-        <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
-    </header>
-
-    <section class="hero">
-        <h1>VAMSI Hot Wheels Collection</h1>
-        <p>1:64 Scale High-Speed Die-Cast Cars — Every car officially stamped and decaled with the VAMSI racing emblem.</p>
-    </section>
-
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterCars('all', this)">All VAMSI Cars</button>
