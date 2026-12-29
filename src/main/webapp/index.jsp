@@ -1010,7 +1010,7 @@ function checkout() {
         alert("Your garage is empty!");
         return;
     }
-    alert("Orey erripuka nidegra dabulu levu .");
+    alert("erripapa nidegara money ga enduku overaction .");
 }
 
 document.getElementById("search").addEventListener("input",render);
