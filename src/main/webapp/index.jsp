@@ -1010,7 +1010,7 @@ function checkout() {
         alert("Your garage is empty!");
         return;
     }
-    alert("This is a demo checkout. No real order or payment has been created.");
+    alert("Orey erripuka nidegra dabulu levu .");
 }
 
 document.getElementById("search").addEventListener("input",render);
