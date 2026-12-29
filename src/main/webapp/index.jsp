@@ -1,377 +1,238 @@
+
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VAMSI Die-Cast | Official Hot Wheels Style Store</title>
-    <style>
-        :root {
-            --primary-red: #e61919;
-            --flame-orange: #ff6a00;
-            --track-blue: #0055cc;
-            --dark-bg: #111317;
-            --card-bg: #1c2026;
-            --text-light: #ffffff;
-            --text-muted: #a0aab5;
-        }
+    <title>HOT WHEELS INDIA | Die-Cast Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<header class="navbar">
+    <a href="#" class="logo">HOT<span>WHEELS</span><small> INDIA</small></a>
 
-        body {
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-        }
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#analytics">Analytics</a>
+    </nav>
 
-        /* Header & Navigation */
-        header {
-            background: linear-gradient(90deg, #000000, #1a1a1a);
-            border-bottom: 4px solid var(--flame-orange);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    <div class="nav-actions">
+        <button class="cart-button" onclick="toggleCart()">
+            🛒 Cart <span id="cart-count">0</span>
+        </button>
+    </div>
+</header>
 
-        .brand-logo {
-            font-size: 2rem;
-            font-weight: 900;
-            font-style: italic;
-            letter-spacing: 2px;
-            background: linear-gradient(45deg, #ffcc00, var(--flame-orange), var(--primary-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-        }
+<main>
 
-        .brand-logo span {
-            font-size: 0.9rem;
-            display: block;
-            letter-spacing: 4px;
-            -webkit-text-fill-color: var(--text-light);
-            font-style: normal;
-        }
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">INDIA'S DIE-CAST DESTINATION</span>
+        <h1>COLLECT.<br><span>RACE.</span> REPEAT.</h1>
+        <p>
+            Discover legendary die-cast machines.
+            From everyday classics to rare collector editions.
+            Your next dream car is waiting.
+        </p>
+        <a href="#shop" class="primary-btn">EXPLORE COLLECTION ↗</a>
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-        }
+        <div class="hero-stats">
+            <div><strong>100+</strong><small>Models</small></div>
+            <div><strong>1:64</strong><small>Scale</small></div>
+            <div><strong>₹199</strong><small>Starting price</small></div>
+        </div>
+    </div>
 
-        .nav-link {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
+    <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-car">🏎️</div>
+        <div class="hero-label">THE COLLECTOR'S CLUB</div>
+    </div>
+</section>
 
-        .nav-link:hover {
-            color: var(--flame-orange);
-        }
+<!-- MARQUEE -->
+<div class="marquee">
+    <div>
+        HOT WHEELS INDIA ✦ DIE-CAST CULTURE ✦ COLLECTOR EDITIONS ✦
+        SPEED IS EVERYTHING ✦ HOT WHEELS INDIA ✦
+    </div>
+</div>
 
-        .cart-btn {
-            background-color: var(--flame-orange);
-            color: white;
-            border: none;
-            padding: 0.7rem 1.3rem;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: transform 0.2s, background 0.2s;
-        }
+<!-- SHOP -->
+<section class="section" id="shop">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">FIND YOUR NEXT MACHINE</span>
+            <h2>THE GARAGE<span>.</span></h2>
+        </div>
+        <p>Legendary cars. Miniature perfection.</p>
+    </div>
 
-        .cart-btn:hover {
-            background-color: var(--primary-red);
-            transform: scale(1.05);
-        }
+    <div class="shop-tools">
+        <input type="search" id="searchInput"
+               placeholder="Search your dream car...">
 
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(135deg, var(--track-blue) 0%, #002255 60%, var(--primary-red) 100%);
-            padding: 4rem 5%;
-            text-align: center;
-            border-bottom: 5px solid #ffcc00;
-        }
+        <select id="categoryFilter">
+            <option value="All">All Collections</option>
+            <option value="Supercars">Supercars</option>
+            <option value="JDM">JDM</option>
+            <option value="Muscle">Muscle Cars</option>
+            <option value="Classics">Classics</option>
+            <option value="Fantasy">Fantasy</option>
+        </select>
 
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 900;
-            font-style: italic;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-            text-shadow: 3px 3px 0px #000;
-        }
+        <select id="sortFilter">
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
 
-        .hero p {
-            font-size: 1.15rem;
-            color: #f0f4f8;
-            max-width: 620px;
-            margin: 0 auto;
-        }
+    <div class="product-grid" id="productGrid"></div>
+    <p id="emptyMessage" class="empty-message" hidden>
+        No cars found. Try another search!
+    </p>
+</section>
 
-        /* Filter Tabs */
-        .filters {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            padding: 2rem 5% 1rem;
-            flex-wrap: wrap;
-        }
+<!-- COLLECTIONS -->
+<section class="section collections" id="collections">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BUILT FOR COLLECTORS</span>
+            <h2>EXPLORE WORLDS<span>.</span></h2>
+        </div>
+    </div>
 
-        .filter-btn {
-            background: var(--card-bg);
-            color: var(--text-light);
-            border: 2px solid #2e343d;
-            padding: 0.5rem 1.2rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.2s;
-        }
+    <div class="collection-grid">
+        <div class="collection-card collection-red"
+             onclick="filterCollection('Supercars')">
+            <span>01 / PERFORMANCE</span>
+            <h3>SUPERCARS</h3>
+            <p>Born to dominate the road.</p>
+            <span class="collection-arrow">↗</span>
+        </div>
 
-        .filter-btn.active, .filter-btn:hover {
-            border-color: var(--flame-orange);
-            background: var(--flame-orange);
-            color: #fff;
-        }
+        <div class="collection-card collection-blue"
+             onclick="filterCollection('JDM')">
+            <span>02 / STREET CULTURE</span>
+            <h3>JDM LEGENDS</h3>
+            <p>Japanese automotive icons.</p>
+            <span class="collection-arrow">↗</span>
+        </div>
 
-        /* Product Grid */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.5rem 5% 4rem;
-        }
+        <div class="collection-card collection-orange"
+             onclick="filterCollection('Muscle')">
+            <span>03 / AMERICAN POWER</span>
+            <h3>MUSCLE CARS</h3>
+            <p>Classic American horsepower.</p>
+            <span class="collection-arrow">↗</span>
+        </div>
+    </div>
+</section>
 
-        .car-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 2rem;
-        }
+<!-- ANALYTICS -->
+<section class="section analytics" id="analytics">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">THE COLLECTOR INTELLIGENCE</span>
+            <h2>GARAGE INSIGHTS<span>.</span></h2>
+        </div>
+        <span class="live-indicator">● DEMO DATA</span>
+    </div>
 
-        .car-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            border: 2px solid #2a3038;
-            transition: transform 0.3s, border-color 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
+    <div class="metric-grid">
+        <div class="metric-card">
+            <small>CATALOG VALUE</small>
+            <h3 id="catalogValue">₹0</h3>
+            <span>Current listed inventory</span>
+        </div>
 
-        .car-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--flame-orange);
-            box-shadow: 0 10px 25px rgba(255, 106, 0, 0.25);
-        }
+        <div class="metric-card">
+            <small>AVAILABLE MODELS</small>
+            <h3 id="modelCount">0</h3>
+            <span>Products in catalogue</span>
+        </div>
 
-        .car-visual {
-            height: 190px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            overflow: hidden;
-        }
+        <div class="metric-card">
+            <small>CART VALUE</small>
+            <h3 id="cartValue">₹0</h3>
+            <span>Your current shopping cart</span>
+        </div>
 
-        .vamsi-car-stamp {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: linear-gradient(45deg, #ffcc00, #ff6a00);
-            color: #000;
-            font-weight: 900;
-            font-style: italic;
-            font-size: 0.85rem;
-            padding: 4px 10px;
-            border-radius: 4px;
-            letter-spacing: 1px;
-            box-shadow: 2px 2px 0px #000;
-            z-index: 2;
-        }
+        <div class="metric-card">
+            <small>COLLECTOR STATUS</small>
+            <h3>ACTIVE</h3>
+            <span>Ready to race</span>
+        </div>
+    </div>
 
-        .scale-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.7);
-            color: #fff;
-            font-size: 0.75rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-title">
+                <h3>Collection Distribution</h3>
+                <span>BY CATEGORY</span>
+            </div>
+            <canvas id="categoryChart"></canvas>
+        </div>
 
-        .diecast-svg {
-            width: 220px;
-            height: auto;
-            filter: drop-shadow(0 10px 8px rgba(0,0,0,0.6));
-            transition: transform 0.3s;
-        }
+        <div class="chart-card">
+            <div class="chart-title">
+                <h3>Product Price Analysis</h3>
+                <span>IN INR</span>
+            </div>
+            <canvas id="priceChart"></canvas>
+        </div>
+    </div>
 
-        .car-card:hover .diecast-svg {
-            transform: scale(1.08) rotate(-2deg);
-        }
+    <p class="demo-note">
+        Note: These charts represent sample catalogue and pricing data,
+        not actual store sales or market performance.
+    </p>
+</section>
 
-        .car-info {
-            padding: 1.3rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
 
-        .car-series {
-            color: var(--flame-orange);
-            font-size: 0.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+<aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h2>YOUR GARAGE 🏎️</h2>
+        <button onclick="closeCart()" class="close-btn">✕</button>
+    </div>
 
-        .car-title {
-            font-size: 1.25rem;
-            margin: 0.3rem 0 0.6rem;
-            font-weight: 700;
-        }
+    <div id="cartItems" class="cart-items">
+        <p>Your garage is empty.</p>
+    </div>
 
-        .car-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.4;
-            margin-bottom: 1.2rem;
-            flex-grow: 1;
-        }
+    <div class="cart-footer">
+        <div class="total-row">
+            <span>Total</span>
+            <strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+            PROCEED TO CHECKOUT →
+        </button>
+        <small>Demo checkout. No payment will be collected.</small>
+    </div>
+</aside>
 
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #2e343d;
-            padding-top: 1rem;
-        }
+</main>
 
-        .price {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #ffcc00;
-        }
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">HOT<span>WHEELS</span> INDIA</div>
+    <p>For the love of miniature machines.</p>
+    <p class="copyright">
+        © 2026 Hot Wheels India Demo Store.
+        Independent concept project. Hot Wheels is a Mattel trademark.
+    </p>
+</footer>
 
-        .buy-btn {
-            background: linear-gradient(45deg, var(--primary-red), var(--flame-orange));
-            color: white;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .buy-btn:hover {
-            opacity: 0.9;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            background: #16191f;
-            border-top: 3px solid #2a3038;
-            padding: 4rem 5%;
-        }
-
-        .contact-container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid #2e343d;
-        }
-
-        .contact-container h2 {
-            text-align: center;
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: #ffcc00;
-            text-transform: uppercase;
-            font-style: italic;
-        }
-
-        .contact-container p {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            border: 1px solid #38404c;
-            background: var(--dark-bg);
-            color: var(--text-light);
-            font-size: 1rem;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--flame-orange);
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(45deg, var(--primary-red), var(--flame-orange));
-            color: white;
-            border: none;
-            padding: 0.85rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.9;
-        }
-
-        /* Cart Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 200;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-
-        .modal-content {
-            background: var(--card-bg);
-            width: 100%;
-            max-width: 450px;
-            border-radius: 15px;
-            padding: 1.5rem;
+</body>
+</html>
