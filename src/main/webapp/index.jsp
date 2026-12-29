@@ -6,8 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HOT WHEELS INDIA | Die-Cast Store</title>
-    <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+    <link rel="stylesheet"
+      href="${pageContext.request.contextPath}/style.css">
+
+<script src="${pageContext.request.contextPath}/script.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
