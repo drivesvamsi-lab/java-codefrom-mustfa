@@ -652,7 +652,7 @@ footer p { color:#888; font-size:11px; margin-top:12px; }
 <section class="hero" id="home">
     <div>
         <span class="eyebrow">INDIA'S DIE-CAST DESTINATION</span>
-        <h1>COLLECT.<br><span>RACE.</span><br>SUMA ERRIPAPA.</h1>
+        <h1>COLLECT.<br><span>RACE.</span><br>WEEEEEEEEEEEBBBBBBBBBBA.</h1>
         <p>
             VAMSI legendary miniature machines.
             Explore supercars, JDM icons, muscle cars
