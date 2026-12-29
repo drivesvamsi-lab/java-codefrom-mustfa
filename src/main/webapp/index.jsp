@@ -102,7 +102,7 @@
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
             font-style: italic;
             text-transform: uppercase;
@@ -111,10 +111,10 @@
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #f0f4f8;
-            max-width: 600px;
-            margin: 0 auto 1.5rem;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
         /* Filter Tabs */
