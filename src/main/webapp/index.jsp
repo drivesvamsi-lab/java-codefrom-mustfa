@@ -654,7 +654,7 @@ footer p { color:#888; font-size:11px; margin-top:12px; }
         <span class="eyebrow">INDIA'S DIE-CAST DESTINATION</span>
         <h1>COLLECT.<br><span>RACE.</span><br>REPEAT.</h1>
         <p>
-            Discover legendary miniature machines.
+            VAMSI legendary miniature machines.
             Explore supercars, JDM icons, muscle cars
             and exclusive collector editions.
         </p>
